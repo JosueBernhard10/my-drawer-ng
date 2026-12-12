@@ -1,0 +1,18 @@
+.lista {
+	padding: 8;
+}
+
+.tarea {
+	background-color: #ffffff;
+	padding: 12;
+}
+
+.tarea-titulo {
+	font-size: 16;
+	color: #333333;
+}
+
+.tarea-estado {
+	font-size: 14;
+	color: #666666;
+}

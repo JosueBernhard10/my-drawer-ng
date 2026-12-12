@@ -1,0 +1,32 @@
+<ActionBar class="action-bar">
+	<NavigationButton visibility="hidden"></NavigationButton>
+	<GridLayout columns="50, *">
+		<Label class="action-bar-title" text="Tareas" colSpan="2"></Label>
+		<Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+	</GridLayout>
+</ActionBar>
+
+<ScrollView>
+	<StackLayout class="lista">
+		<Image
+			src="res://icono_tareas"
+			width="64"
+			height="64"
+			horizontalAlignment="center"
+		></Image>
+		<Label
+			class="plataforma"
+			[text]="mensajePlataforma"
+			horizontalAlignment="center"
+		></Label>
+		<GridLayout
+			*ngFor="let tarea of tareas"
+			class="tarea"
+			columns="*, auto"
+			(tap)="verDetalle(tarea.id)"
+		>
+			<Label col="0" class="tarea-titulo" [text]="tarea.titulo"></Label>
+			<Label col="1" class="tarea-estado" [text]="tarea.hecha ? 'Hecha' : 'Pendiente'"></Label>
+		</GridLayout>
+	</StackLayout>
+</ScrollView>

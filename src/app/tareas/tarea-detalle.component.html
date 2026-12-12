@@ -1,0 +1,10 @@
+<ActionBar class="action-bar" title="Detalle"></ActionBar>
+
+<StackLayout class="detalle" *ngIf="tarea">
+	<Label class="detalle-titulo" [text]="tarea.titulo" textWrap="true"></Label>
+	<Label class="detalle-texto" [text]="tarea.descripcion" textWrap="true"></Label>
+	<Label class="detalle-texto" [text]="tarea.hecha ? 'Estado: Hecha' : 'Estado: Pendiente'"></Label>
+
+	<Button text="Cambiar estado" (tap)="cambiarEstado()"></Button>
+	<Button text="Volver" (tap)="volver()"></Button>
+</StackLayout>
