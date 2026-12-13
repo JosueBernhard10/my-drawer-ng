@@ -57,6 +57,15 @@
 			<Label col="0" text="&#xf0ae;" class="nt-icon fas"></Label>
 			<Label col="1" text="Tareas" class="p-r-10"></Label>
 		</GridLayout>
+    <GridLayout
+            columns="auto, *"
+            class="nt-drawer__list-item"
+            [class.-selected]="isComponentSelected('/productos')"
+            (tap)="onNavItemTap('/productos')"
+          >
+            <Label col="0" text="&#xf07a;" class="nt-icon fas"></Label>
+            <Label col="1" text="Productos" class="p-r-10"></Label>
+          </GridLayout>
 
         <StackLayout class="hr"></StackLayout>
 

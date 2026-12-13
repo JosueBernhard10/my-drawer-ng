@@ -1,0 +1,13 @@
+<ActionBar title="Detalle">
+	<NavigationButton text="Atrás" android.systemIcon="ic_menu_back"></NavigationButton>
+</ActionBar>
+
+<StackLayout padding="20">
+	<Label [text]="'Categoría: ' + producto.categoria"></Label>
+
+	<TextField hint="Nombre" [(ngModel)]="nombre" appMinLargo="3" #campo="ngModel"></TextField>
+
+	<Label *ngIf="campo.invalid" text="Mínimo 3 letras" color="red"></Label>
+
+	<Button text="Guardar" [isEnabled]="campo.valid" (tap)="guardar()"></Button>
+</StackLayout>
