@@ -1,0 +1,19 @@
+<ActionBar>
+	<NavigationButton visibility="collapsed"></NavigationButton>
+	<GridLayout columns="50, *">
+		<Label class="action-bar-title" text="Cámara y compartir" colSpan="2"></Label>
+		<Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+	</GridLayout>
+</ActionBar>
+
+<ScrollView>
+	<StackLayout class="p-4">
+		<Button text="Tomar foto" class="-primary" (tap)="tomarFoto()"></Button>
+
+		<Image *ngIf="foto" [src]="foto" height="250" stretch="aspectFit" class="m-y-10"></Image>
+		<Label *ngIf="!foto" text="Aún no hay foto" class="text-center m-y-10"></Label>
+
+		<Button text="Compartir texto" class="-outline" (tap)="compartirTexto()"></Button>
+		<Button text="Compartir imagen" class="-outline" (tap)="compartirImagen()"></Button>
+	</StackLayout>
+</ScrollView>

@@ -22,13 +22,17 @@
 		android:theme="@style/AppTheme"
 		android:hardwareAccelerated="true">
 
+		<meta-data
+			android:name="com.google.android.geo.API_KEY"
+			android:value="PON_AQUI_TU_API_KEY"/>
+
 		<activity
 			android:name="com.tns.NativeScriptActivity"
 			android:label="@string/title_activity_kimera"
 			android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|locale|uiMode"
 			android:theme="@style/LaunchScreenTheme"
 			android:hardwareAccelerated="true"
-      		android:launchMode="singleTask"
+			android:launchMode="singleTask"
 			android:exported="true">
 
 			<meta-data android:name="SET_THEME_ON_LAUNCH" android:resource="@style/AppTheme" />
