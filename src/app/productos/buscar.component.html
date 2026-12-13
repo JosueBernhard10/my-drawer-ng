@@ -2,12 +2,14 @@
 	<ActionItem text="Menú" (tap)="abrirMenu()" android.position="actionBar"></ActionItem>
 </ActionBar>
 
-<GridLayout rows="auto, auto, *">
+<GridLayout rows="auto, auto, auto, *">
 	<TextField row="0" hint="Buscar..." [(ngModel)]="texto"></TextField>
 
-	<Button row="1" text="Doble tap aquí" (doubleTap)="girar($event)"></Button>
+	<Button row="1" text="Buscar" (tap)="buscar()"></Button>
 
-	<PullToRefresh row="2" (refresh)="refrescar($event)">
+	<Button row="2" text="Doble tap aquí" (doubleTap)="girar($event)"></Button>
+
+	<PullToRefresh row="3" (refresh)="refrescar($event)">
 		<ListView [items]="filtrados">
 			<ng-template let-item="item">
 				<FlexboxLayout justifyContent="space-between" alignItems="center" padding="10">
@@ -15,6 +17,7 @@
 						<Label [text]="item.nombre" fontSize="18"></Label>
 						<Label [text]="item.categoria" color="gray"></Label>
 					</StackLayout>
+					<Button text="★" width="60" (tap)="favorito(item)"></Button>
 					<Button text="Categoría" (tap)="categoria(item)"></Button>
 				</FlexboxLayout>
 			</ng-template>

@@ -10,25 +10,23 @@ import { Producto, ProductosService } from './productos.service';
 	templateUrl: './buscar.component.html'
 })
 export class BuscarComponent {
+	texto = '';
 	filtrados: Producto[] = [];
-	private buscado = '';
 
 	constructor(private servicio: ProductosService, private router: RouterExtensions) {
-		this.filtrar();
+		this.filtrados = servicio.items;
 	}
 
-	get texto(): string {
-		return this.buscado;
+	buscar(): void {
+		this.servicio.buscar(this.texto).subscribe({
+			next: lista => (this.filtrados = lista),
+			error: () => new Toasty({ text: 'No se pudo conectar, revisa la URL de ngrok' }).show()
+		});
 	}
 
-	set texto(valor: string) {
-		this.buscado = valor;
-		this.filtrar();
-	}
-
-	filtrar(): void {
-		const buscado = this.buscado.toLowerCase();
-		this.filtrados = this.servicio.items.filter(p => p.nombre.toLowerCase().includes(buscado));
+	favorito(producto: Producto): void {
+		this.servicio.favorito(producto);
+		new Toasty({ text: 'Agregado a favoritos' }).show();
 	}
 
 	abrirMenu(): void {
@@ -43,7 +41,7 @@ export class BuscarComponent {
 	refrescar(args: any): void {
 		setTimeout(() => {
 			this.servicio.agregar();
-			this.filtrar();
+			this.filtrados = [...this.servicio.items];
 			args.object.refreshing = false;
 		}, 1000);
 	}
@@ -56,7 +54,6 @@ export class BuscarComponent {
 		}).then((opcion: string) => {
 			if (opcion !== 'Cancelar') {
 				producto.categoria = opcion;
-				this.filtrar();
 				new Toasty({ text: 'Categoría: ' + opcion }).show();
 			}
 		});
